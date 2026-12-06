@@ -116,6 +116,8 @@ sudo dnf reinstall -y xkeyboard-config
 | l/f¹ | ḷ | Ḷ | m | ṃ | Ṃ |
 | t | ṭ | Ṭ | g/q² | ṅ | Ṅ |
 | x | ś | Ś | j | ñ | Ñ |
+| b | ◌̃ | ~ | k | ◌͟ | ◌͟ |
+| z | ġ | Ġ | | | |
 
 ¹ CH: ⌥l → ḷ — DE: ⌥f → ḷ (⌥l = @; ⌥v = √ wiederhergestellt)  
 ² CH: ⌥q → ṅ — DE (Linux/Win): ⌥g → ṅ

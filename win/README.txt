@@ -64,6 +64,9 @@ IAST-Belegung (beide Varianten identisch)
   h      ḥ        Ḥ
   g      ṅ        Ṅ
   j      ñ        Ñ
+  b      ◌̃        ~   (Combining Tilde U+0303; Hindi z. B. AltGr+a, AltGr+b → ā̃)
+  k      ◌͟        ◌͟   (Combining Double Macron Below U+035F; Hindi z. B. k, AltGr+k, h → k͟h)
+  z      ġ        Ġ   (Hindi ग़)
 
   Erhalten: AltGr+q = @, AltGr+e = €, AltGr+7/8/9/0 = {[]}
 

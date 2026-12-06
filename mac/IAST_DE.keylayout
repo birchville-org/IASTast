@@ -435,12 +435,12 @@
 			<key code="8" output="&#x00e7;" />	<!-- c → ç  (unverändert) -->
 			<key code="9" output="&#x221a;" />	<!-- v → √  (wiederhergestellt) -->
 			<key code="10" output="&#x201e;" />	<!-- ^ → „  (unverändert, dead-key-Basis) -->
-			<key code="11" output="&#x222b;" />	<!-- b → ∫  (unverändert) -->
+			<key code="11" output="&#x0303;" />	<!-- b → ◌̃  Combining Tilde (war: ∫) -->
 			<key code="12" output="&#x00ab;" />	<!-- q → «  (unverändert) -->
 			<key code="13" output="&#x2211;" />	<!-- w → ∑  (unverändert) -->
 			<key code="14" output="&#x20ac;" />	<!-- e → €  (unverändert, wichtig!) -->
 			<key code="15" output="&#x1e5b;" />	<!-- r → ṛ  (war: ®) -->
-			<key code="16" output="&#x03a9;" />	<!-- z → Ω  (unverändert) -->
+			<key code="16" output="&#x0121;" />	<!-- z → ġ  (war: Ω) -->
 			<key code="17" output="&#x1e6d;" />	<!-- t → ṭ  (war: †) -->
 			<key code="18" output="&#x00a1;" />
 			<key code="19" output="&#x201c;" />
@@ -464,7 +464,7 @@
 			<key code="37" output="@" />		<!-- l → @  (unverändert, wichtig!) -->
 			<key code="38" output="&#x00f1;" />	<!-- j → ñ  (war: º) -->
 			<key code="39" output="&#x00e6;" />	<!-- ä → æ  (unverändert) -->
-			<key code="40" output="&#x2206;" />	<!-- k → ∆  (unverändert) -->
+			<key code="40" output="&#x035f;" />	<!-- k → ◌͟  Combining Double Macron Below (war: ∆) -->
 			<key code="41" output="&#x0153;" />	<!-- ö → œ  (unverändert) -->
 			<key code="42" output="&#x2018;" />
 			<key code="43" output="&#x221e;" />
@@ -547,12 +547,12 @@
 			<key code="8" output="&#x00c7;" />
 			<key code="9" output="&#x25ca;" />	<!-- V → ◊  (wiederhergestellt) -->
 			<key code="10" output="&#x201c;" />
-			<key code="11" output="&#x2039;" />
+			<key code="11" output="~" />	<!-- B → ~  ASCII Tilde (war: ‹) -->
 			<key code="12" output="&#x00bb;" />
 			<key code="13" output="&#x201e;" />
 			<key code="14" output="&#x2030;" />
 			<key code="15" output="&#x1e5a;" />	<!-- R → Ṛ  (war: ¸) -->
-			<key code="16" output="&#x02c7;" />
+			<key code="16" output="&#x0120;" />	<!-- Z → Ġ  (war: ˇ) -->
 			<key code="17" output="&#x1e6c;" />	<!-- T → Ṭ  (war: ˝) -->
 			<key code="18" output="&#x00ac;" />
 			<key code="19" output="&#x201d;" />
@@ -576,7 +576,7 @@
 			<key code="37" output="&#xfb02;" />	<!-- L → fl  (unverändert; @ bleibt auf Opt+l) -->
 			<key code="38" output="&#x00d1;" />	<!-- J → Ñ  (war: ı) -->
 			<key code="39" output="&#x00c6;" />
-			<key code="40" output="&#x02c6;" />
+			<key code="40" output="&#x035f;" />	<!-- K → ◌͟  Combining Double Macron Below (war: ˆ) -->
 			<key code="41" output="&#x0152;" />
 			<key code="42" output="&#x2019;" />
 			<key code="43" output="&#x02db;" />

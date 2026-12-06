@@ -30,9 +30,14 @@ Die geopferten Zeichen unterscheiden sich leicht zwischen CH- und DE-Layout.
 | h | ḥ | Ḥ | ª | ª |
 | q / g² | ṅ | Ṅ | œ | © |
 | j | ñ | Ñ | º | º |
+| b³ | ◌̃ (U+0303) | ~ | ∫ | ∫ |
+| k⁴ | ◌͟ (U+035F) | ◌͟ | ∆ | ∆ |
+| z | ġ | Ġ | Ω | Ω |
 
 ¹ CH: ⌥l → ḷ — DE: ⌥f → ḷ (⌥l = @ auf DE, bleibt erhalten; ⌥v = √ wiederhergestellt)  
 ² CH: ⌥q → ṅ — DE: ⌥g → ṅ  
+³ **Hindi-Nasalierung:** Zuerst Vokal tippen, dann `⌥b` / `AltGr+b` (Combining Tilde `U+0303`): z. B. `⌥a` + `⌥b` → `ā̃`, `⌥i` + `⌥b` → `ī̃`, `⌥u` + `⌥b` → `ū̃` (ebenso für Großbuchstaben und kurze Vokale). `⇧⌥b` / `Shift+AltGr+b` liefert ASCII `~`.  
+⁴ **Hindi `k͟h`:** `k` + `⌥k` + `h` → `k͟h` (bzw. `K` + `⇧⌥k` + `h` → `K͟h`, ISO 15919 Combining Double Macron Below `U+035F`).  
 Erhalten auf allen Layouts: **@ , € , [ ] { } | \** und alle Umlaute
 
 ## Layouts

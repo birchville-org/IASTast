@@ -16,6 +16,8 @@
 ;   f      ḷ        Ḷ              m      ṃ        Ṃ
 ;   t      ṭ        Ṭ              g      ṅ        Ṅ
 ;   x      ś        Ś              j      ñ        Ñ
+;   b      ◌̃        ~              k      ◌͟        ◌͟
+;   z      ġ        Ġ
 ;
 ; Erhalten: AltGr+q = @, AltGr+e = €
 ; ========================================
@@ -117,4 +119,19 @@ RAlt & j:: {
         Send "{U+00D1}"  ; Ñ
     else
         Send "{U+00F1}"  ; ñ
+}
+RAlt & b:: {
+    if GetKeyState("Shift", "P")
+        Send "{U+007E}"  ; ~ (ASCII Tilde)
+    else
+        Send "{U+0303}"  ; ◌̃ (Combining Tilde)
+}
+RAlt & k:: {
+    Send "{U+035F}"  ; ◌͟ (Combining Double Macron Below, z. B. k͟h)
+}
+RAlt & z:: {
+    if GetKeyState("Shift", "P")
+        Send "{U+0120}"  ; Ġ
+    else
+        Send "{U+0121}"  ; ġ
 }

@@ -13,4 +13,6 @@ let kMapping    = """
   l      ḷ       Ḷ       m      ṃ       Ṃ
   t      ṭ       Ṭ       q      ṅ       Ṅ
   x      ś       Ś       j      ñ       Ñ
+  b      ◌̃       ~       k      ◌͟       ◌͟
+  z      ġ       Ġ
 """

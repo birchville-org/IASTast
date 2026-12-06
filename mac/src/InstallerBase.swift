@@ -15,7 +15,7 @@ class InstallerWindowController: NSWindowController, NSWindowDelegate {
 
     override init(window: NSWindow?) {
         let w = NSWindow(
-            contentRect: NSRect(x: 0, y: 0, width: 500, height: 400),
+            contentRect: NSRect(x: 0, y: 0, width: 500, height: 440),
             styleMask: [.titled, .closable, .miniaturizable],
             backing: .buffered,
             defer: false
@@ -74,7 +74,7 @@ class InstallerWindowController: NSWindowController, NSWindowDelegate {
             scrollView.topAnchor.constraint(equalTo: subtitleLabel.bottomAnchor, constant: 14),
             scrollView.leadingAnchor.constraint(equalTo: c.leadingAnchor, constant: 22),
             scrollView.trailingAnchor.constraint(equalTo: c.trailingAnchor, constant: -22),
-            scrollView.heightAnchor.constraint(equalToConstant: 215),
+            scrollView.heightAnchor.constraint(equalToConstant: 255),
 
             preservedLabel.topAnchor.constraint(equalTo: scrollView.bottomAnchor, constant: 8),
             preservedLabel.leadingAnchor.constraint(equalTo: c.leadingAnchor, constant: 22),

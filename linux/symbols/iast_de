@@ -5,7 +5,9 @@
 //   a → ā  A  i → ī  I  u → ū  U
 //   r → ṛ  R  f → ḷ  F  t → ṭ  T  d → ḍ  D
 //   n → ṇ  N  s → ṣ  S  x → ś  S  m → ṃ  M
-//   h → ḥ  H  g → ṅ  G  j → ñ  J
+//   h → ḥ  H  g → ṅ  G  j → ñ  J  b → ◌̃  ~  (Combining Tilde U+0303)
+//   k → ◌͟     (Combining Double Macron Below U+035F, Hindi k͟h)
+//   z → ġ  Ġ  (Hindi ग़)
 //
 // Erhalten: AltGr+q = @   AltGr+e = €
 
@@ -36,4 +38,7 @@ xkb_symbols "iast_de" {
     key <AC06> { type[Group1] = "FOUR_LEVEL_ALPHABETIC", symbols[Group1] = [ h,      H,      U1E25,  U1E24  ] }; // ḥ Ḥ
     key <AC05> { type[Group1] = "FOUR_LEVEL_ALPHABETIC", symbols[Group1] = [ g,      G,      U1E45,  U1E44  ] }; // ṅ Ṅ
     key <AC07> { type[Group1] = "FOUR_LEVEL_ALPHABETIC", symbols[Group1] = [ j,      J,      ntilde, Ntilde ] }; // ñ Ñ
+    key <AB05> { type[Group1] = "FOUR_LEVEL_ALPHABETIC", symbols[Group1] = [ b,      B,      U0303,  asciitilde ] }; // ◌̃ (Combining Tilde), ~
+    key <AC08> { type[Group1] = "FOUR_LEVEL_ALPHABETIC", symbols[Group1] = [ k,      K,      U035F,  U035F ] }; // ◌͟ (Combining Double Macron Below, z. B. k͟h)
+    key <AD06> { type[Group1] = "FOUR_LEVEL_ALPHABETIC", symbols[Group1] = [ z,      Z,      U0121,  U0120 ] }; // ġ Ġ
 };
