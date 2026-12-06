@@ -14,17 +14,13 @@ IAST-konforme Tastaturlayouts (International Alphabet of Sanskrit Transliteratio
 
 ```
 mac/
-  IAST_CH_Installer.dmg   ← Auslieferung Option B (keylayout + Anleitung.txt, funktioniert über jeden Übertragungsweg)
-  IAST_DE_Installer.dmg   ← Auslieferung Option B
-  IAST_CH_Installer.app   ← Auslieferung Option A (automatischer Installer, nur lokal/AirDrop/USB/SFTP)
-  IAST_DE_Installer.app   ← Auslieferung Option A
+  IAST_CH.dmg             ← Auslieferung (IAST_CH.keylayout + Anleitung.txt + README.md)
+  IAST_DE.dmg             ← Auslieferung (IAST_DE.keylayout + Anleitung.txt + README.md)
   IAST_CH.keylayout       ← Quelle, Swiss German IAST
   IAST_DE.keylayout       ← Quelle, German IAST
-  build_apps.sh           ← Baut .app-Installer aus Quellen neu
-  src/                    ← Swift/AppKit Installer-App (Quellcode)
 
 linux/
-  IAST_Linux.zip          ← Auslieferung
+  IAST_Linux.zip          ← Auslieferung (install.sh + symbols/ + README.md)
   install.sh              ← Installer (benötigt sudo)
   symbols/
     iast_ch               ← XKB-Symboldatei, Basis: ch(de)
@@ -33,39 +29,25 @@ linux/
     iast_de_mac           ← Wie iast_de + level3(ralt_switch) für Apple-Keyboards
 
 win/
-  IAST_Windows.zip        ← Auslieferung
+  IAST_Windows.zip        ← Auslieferung (.klc + AHK + win/README.txt + README.md)
   IAST_CH.klc             ← MSKLC-Quelldatei, Swiss German IAST
   IAST_DE.klc             ← MSKLC-Quelldatei, German IAST
   IAST_AHK.ahk            ← AutoHotkey v2 Skript (sofort nutzbar, ohne Compilation)
   README.txt
 ```
 
-## macOS – Build
+## macOS – Build & Verteilung
+
+DMGs neu verpacken (nach Änderungen an `.keylayout`, `Anleitung.txt` oder `README.md`):
 
 ```bash
-# .app-Installer neu bauen (nach Änderungen an keylayout oder src/):
-cd mac && bash build_apps.sh
-
-# DMGs neu verpacken (nach Änderungen an keylayout oder Anleitung.txt):
-# hdiutil create -volname "IAST DE" -srcfolder /tmp/iast_de_new -ov -format UDZO mac/IAST_DE_Installer.dmg
+hdiutil create -volname "IAST CH" -srcfolder /tmp/iast_ch_dmg -ov -format UDZO mac/IAST_CH.dmg
+hdiutil create -volname "IAST DE" -srcfolder /tmp/iast_de_dmg -ov -format UDZO mac/IAST_DE.dmg
 ```
 
-**Voraussetzungen:** Xcode Command Line Tools, PyObjC (`pip3 install pyobjc-framework-Cocoa --break-system-packages`)
-
-## macOS – Verteilung
-
-Zwei Auslieferungsformate in den GitHub Releases:
-
-**Option A – `.app`-Installer** (`IAST_CH_Installer.zip` / `IAST_DE_Installer.zip`):
-- Installiert das keylayout automatisch per Doppelklick
-- Nur via AirDrop, USB oder SFTP nutzbar — macOS 15 Sequoia blockiert unsignierte Apps aus dem Internet vollständig (kein „Dennoch öffnen"-Button mehr)
-
-**Option B – DMG** (`IAST_CH_Installer.dmg` / `IAST_DE_Installer.dmg`):
-- Enthält ausschliesslich `.keylayout` + `Anleitung.txt`
-- `.keylayout` ist reines XML, kein Executable — Gatekeeper ignoriert es
-- Funktioniert über jeden Übertragungsweg (Browser, E-Mail, WhatsApp etc.)
-
-Für vollständig signierte/notarisierte Apps wäre ein Apple Developer Account ($99/Jahr) nötig.
+- Jedes DMG enthält `IAST_CH.keylayout` (bzw. `IAST_DE.keylayout`), `Anleitung.txt` und `README.md`.
+- `.keylayout` ist reines XML (kein Executable) — Gatekeeper blockiert es nicht.
+- Funktioniert über jeden Übertragungsweg (Browser, E-Mail, AirDrop etc.).
 
 ## macOS – Kritische keylayout-Eigenschaft
 

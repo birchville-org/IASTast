@@ -51,22 +51,13 @@ Erhalten auf allen Layouts: **@ , € , [ ] { } | \** und alle Umlaute
 
 ### macOS
 
-Zwei Varianten aus [Releases](https://github.com/marcodem/IASTast/releases):
+Aus [Releases](https://github.com/birchville-org/IASTast/releases) das passende DMG herunterladen (`IAST_CH.dmg` oder `IAST_DE.dmg` — enthält `.keylayout`, `Anleitung.txt` und `README.md`):
 
-**Option A – .app-Installer (einfacher):**
-1. `IAST_CH_Installer.zip` oder `IAST_DE_Installer.zip` herunterladen und entpacken
-2. `IAST_CH_Installer.app` (oder `DE`) doppelklicken → zeigt Belegung und startet Installation per Klick
-3. Systemeinstellungen → Tastatur → Eingabequellen → **+** → „IAST" suchen
-
-> **Hinweis:** Die `.app`-Installer sind unsigniert. macOS blockiert sie beim Download via Browser/Mail — per AirDrop, USB oder SFTP funktionieren sie. Alternativ Option B verwenden.
-
-**Option B – manuell via DMG:**
-1. `IAST_CH_Installer.dmg` oder `IAST_DE_Installer.dmg` herunterladen
-2. DMG öffnen
-3. `IAST_CH.keylayout` (oder `IAST_DE.keylayout`) nach `~/Library/Keyboard Layouts/` kopieren  
+1. `IAST_CH.dmg` oder `IAST_DE.dmg` herunterladen und öffnen
+2. `IAST_CH.keylayout` (oder `IAST_DE.keylayout`) nach `~/Library/Keyboard Layouts/` kopieren  
    *(Finder: ⌘⇧G → `~/Library/Keyboard Layouts`)*
-4. Ab- und wieder anmelden
-5. Systemeinstellungen → Tastatur → Eingabequellen → **+** → „IAST" suchen
+3. Ab- und wieder anmelden
+4. Systemeinstellungen → Tastatur → Eingabequellen → **+** → „IAST" suchen
 
 ### Linux
 
@@ -106,8 +97,6 @@ Oder: GNOME Einstellungen → Tastatur → Eingabequellen → **+** → „IAST"
 mac/
   IAST_CH.keylayout       Swiss German IAST
   IAST_DE.keylayout       German IAST
-  build_apps.sh           Baut lokalen .app-Installer
-  src/                    Swift/AppKit Installer-Quellcode
 
 linux/
   install.sh              Installer (benötigt sudo)

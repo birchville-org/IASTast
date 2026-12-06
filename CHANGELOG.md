@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.2.1 (2026-12-06)
+
+### Bereinigung & Auslieferung
+- **macOS `.app`-Installer entfernt:** Obsolete Quellen (`mac/src/`, `mac/build_apps.sh`) und `.app`/`.zip`-Installer-Artefakte entfernt.
+- **Dokumentation bereinigt:** [README.md](README.md) und [CLAUDE.md](CLAUDE.md) auf die tatsächlichen Release-Artefakte (`IAST_CH.dmg`, `IAST_DE.dmg`, `IAST_Linux.zip`, `IAST_Windows.zip`) sowie die Release-URL `https://github.com/birchville-org/IASTast/releases` aktualisiert.
+- **`README.md` in Auslieferungsbündeln:** Aktuelles `README.md` in `IAST_CH.dmg`, `IAST_DE.dmg`, `IAST_Linux.zip` und `IAST_Windows.zip` eingebettet.
+
+---
+
 ## v1.2.0 (2026-12-06)
 
 ### Neue Funktionen (Hindi-IAST-Erweiterung)
