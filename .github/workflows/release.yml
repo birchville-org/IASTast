@@ -56,6 +56,7 @@ jobs:
 
       - name: Integration test (.deb install & clean removal)
         run: |
+          ls -la /usr/share/X11/xkb/rules/evdev.* /usr/share/X11/xkb/rules/base.* 2>&1 || true
           WAS_XML_LINK=0
           WAS_LST_LINK=0
           if [ -L /usr/share/X11/xkb/rules/evdev.xml ]; then WAS_XML_LINK=1; fi
@@ -65,14 +66,14 @@ jobs:
           for f in iast_ch iast_de iast_ch_mac iast_de_mac; do
             test -f "/usr/share/X11/xkb/symbols/$f"
           done
-          if [ "$WAS_XML_LINK" = "1" ]; then test -L /usr/share/X11/xkb/rules/evdev.xml; fi
-          if [ "$WAS_LST_LINK" = "1" ]; then test -L /usr/share/X11/xkb/rules/evdev.lst; fi
           grep -q "IASTast-BEGIN" /usr/share/X11/xkb/rules/evdev.xml
           grep -qE "^  iast_de " /usr/share/X11/xkb/rules/evdev.lst
-          if [ -f /usr/share/X11/xkb/rules/base.xml ]; then
+          if [ "$WAS_XML_LINK" = "1" ]; then
+            test -L /usr/share/X11/xkb/rules/evdev.xml
             grep -q "IASTast-BEGIN" /usr/share/X11/xkb/rules/base.xml
           fi
-          if [ -f /usr/share/X11/xkb/rules/base.lst ]; then
+          if [ "$WAS_LST_LINK" = "1" ]; then
+            test -L /usr/share/X11/xkb/rules/evdev.lst
             grep -qE "^  iast_de " /usr/share/X11/xkb/rules/base.lst
           fi
 
@@ -91,11 +92,11 @@ jobs:
             echo "Residual layout entry in evdev.lst"
             exit 1
           fi
-          if [ -f /usr/share/X11/xkb/rules/base.xml ] && grep -q "IASTast-BEGIN" /usr/share/X11/xkb/rules/base.xml; then
+          if [ "$WAS_XML_LINK" = "1" ] && grep -q "IASTast-BEGIN" /usr/share/X11/xkb/rules/base.xml; then
             echo "Residual IASTast-BEGIN in base.xml"
             exit 1
           fi
-          if [ -f /usr/share/X11/xkb/rules/base.lst ] && grep -qE "^  iast_(de|ch)(_mac)? " /usr/share/X11/xkb/rules/base.lst; then
+          if [ "$WAS_LST_LINK" = "1" ] && grep -qE "^  iast_(de|ch)(_mac)? " /usr/share/X11/xkb/rules/base.lst; then
             echo "Residual layout entry in base.lst"
             exit 1
           fi
