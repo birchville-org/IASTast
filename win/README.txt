@@ -1,12 +1,25 @@
 IAST Keyboard Layouts für Windows 11
 =====================================
 
-Zwei Varianten – Option A ist sofort nutzbar, Option B ist die saubere
-Systemlösung (erfordert einmalige Compilation auf einem Windows-Rechner).
+Drei Varianten – Option A ist der fertige Treiber-Installer, Option B
+funktioniert ohne Admin-Rechte via AutoHotkey, Option C baut manuell aus .klc.
 
 
-OPTION A – AutoHotkey (sofort, ohne Compilation)
--------------------------------------------------
+OPTION A – Nativer Treiber-Installer (empfohlen)
+------------------------------------------------
+1. IAST_Windows_Setup.exe aus GitHub Releases herunterladen und starten:
+   https://github.com/birchville-org/IASTast/releases
+   (Unsigniert: bei Windows SmartScreen „Weitere Informationen → Trotzdem ausführen“ wählen.)
+
+2. Im Setup "IAST CH (Swiss German)" und/oder "IAST DE (German)" wählen.
+
+3. Einstellungen → Zeit & Sprache → Sprache & Region → Sprachoptionen
+   → Tastatur hinzufügen → "Swiss German IAST" / "German IAST" auswählen
+   (ggf. einmal ab- und wieder anmelden).
+
+
+OPTION B – AutoHotkey (sofort, ohne Admin-Rechte und ohne Compilation)
+----------------------------------------------------------------------
 1. AutoHotkey v2 herunterladen und installieren:
    https://www.autohotkey.com  (Version 2.x, nicht 1.x!)
 
@@ -22,8 +35,8 @@ Hinweis: Das AHK-Skript ist layout-unabhängig und funktioniert sowohl
 mit DE als auch mit CH-Tastaturlayout.
 
 
-OPTION B – Nativer Treiber via MSKLC (empfohlen für dauerhaften Betrieb)
-------------------------------------------------------------------------
+OPTION C – Manuelle Compilation via MSKLC
+-----------------------------------------
 Auf einem Windows-Rechner:
 
 1. Microsoft Keyboard Layout Creator (MSKLC) herunterladen:
@@ -39,13 +52,13 @@ Auf einem Windows-Rechner:
 5. setup.exe (als Administrator) ausführen
 
 6. Einstellungen → Zeit & Sprache → Sprache & Region
-   → Deutsch → Tastaturlayouts → IAST DE (oder IAST CH) hinzufügen
+   → Deutsch → Tastaturlayouts → "German IAST" (oder "Swiss German IAST") hinzufügen
 
-Nach der Installation erscheint "IAST DE" / "IAST CH" im Sprachleisten-
-Schalter in der Taskleiste (Win+Leertaste zum Wechseln).
+Nach der Installation erscheint das Layout im Sprachleisten-Schalter
+in der Taskleiste (Win+Leertaste zum Wechseln).
 
 
-IAST-Belegung (beide Varianten identisch)
+IAST-Belegung (alle Varianten identisch)
 -----------------------------------------
 
   Taste  AltGr    Shift+AltGr

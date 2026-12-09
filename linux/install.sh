@@ -22,7 +22,8 @@ echo "  r         ṛ        Ṛ              h      ḥ        Ḥ"
 echo "  l (CH)    ḷ        Ḷ              m      ṃ        Ṃ"
 echo "  f (DE)    ḷ        Ḷ              g      ṅ        Ṅ"
 echo "  t         ṭ        Ṭ              j      ñ        Ñ"
-echo "  x         ś        Ś"
+echo "  x         ś        Ś              b      ◌̃        ~  (Hindi-Nasalierung)"
+echo "  k         ◌͟        ◌͟  (Hindi k͟h)   z      ġ        Ġ  (Hindi ग़)"
 echo ""
 echo "  Erhalten: AltGr+q = @  (DE)   AltGr+2 = @  (CH)"
 echo "            AltGr+e = €  (beide)"
@@ -132,20 +133,14 @@ patch_lst() {
     fi
 
     cp "$LST" "${LST}.bak"
-    sed -i '/^  de /a\  iast_de         German (IAST)\n  iast_ch         Swiss German (IAST)' "$LST"
+    sed -i '/^  de /a\  iast_de         German (IAST)\n  iast_ch         Swiss German (IAST)\n  iast_de_mac     German (IAST, Mac keyboard)\n  iast_ch_mac     Swiss German (IAST, Mac keyboard)' "$LST"
     echo "  evdev.lst: IAST-Layouts eingetragen."
 }
 
 patch_lst
 
 # ── XKB-Cache leeren ─────────────────────────────────────────────────────────
-if command -v dpkg-reconfigure &>/dev/null; then
-    # Debian / Ubuntu
-    dpkg-reconfigure xkb-data 2>/dev/null || true
-elif command -v dnf &>/dev/null; then
-    # Fedora / RHEL
-    dnf reinstall -y xkeyboard-config 2>/dev/null || true
-fi
+rm -f /var/lib/xkb/*.xkm 2>/dev/null || true
 
 # ── Aktuelle Session-Umgebung erkennen ────────────────────────────────────────
 SESSION="${XDG_SESSION_TYPE:-unbekannt}"

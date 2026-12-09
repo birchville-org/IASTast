@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.3.0 (2026-12-09)
+
+### Neue Funktionen (Native Installer & CI/CD)
+- **Linux `.deb`- & `.rpm`-Pakete (`nfpm`):** Neue Paketdefinition ([nfpm.yaml](linux/packaging/nfpm.yaml)) samt idempotentem [postinstall.sh](linux/packaging/postinstall.sh), sauberer Deinstallation ([preremove.sh](linux/packaging/preremove.sh)) und Debian-Trigger auf `/usr/share/X11/xkb/rules`.
+- **`linux/install.sh` bereinigt:** Mapping-Tabelle um `b`, `k`, `z` erweitert, alle 4 Layouts (`iast_de`, `iast_ch`, `iast_de_mac`, `iast_ch_mac`) in `evdev.lst` registriert und destruktives `dnf reinstall -y xkeyboard-config` durch Cache-Bereinigung ersetzt.
+- **Windows-Setup (`IAST_Windows_Setup.exe`):** Neues Inno-Setup-Skript ([IAST_Setup.iss](win/installer/IAST_Setup.iss)) zur Installation der aus `IAST_CH.klc` und `IAST_DE.klc` kompilierten 64-/32-Bit-Tastatur-DLLs.
+- **GitHub-Actions-Pipeline:** [release.yml](.github/workflows/release.yml) baut bei Tags (`v*`) oder manuellem Dispatch die Linux-Pakete (inkl. `dpkg`-Integrationstest) sowie den Windows-Installer automatisiert.
+- **Dokumentation:** [README.md](README.md), [CLAUDE.md](CLAUDE.md) und [win/README.txt](win/README.txt) aktualisiert.
+
+---
+
 ## v1.2.1 (2026-12-06)
 
 ### Bereinigung & Auslieferung

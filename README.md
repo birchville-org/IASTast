@@ -61,6 +61,16 @@ Aus [Releases](https://github.com/birchville-org/IASTast/releases) das passende 
 
 ### Linux
 
+**Option A – Paket-Installer (`.deb` / `.rpm` aus [Releases](https://github.com/birchville-org/IASTast/releases)):**
+```bash
+# Debian / Ubuntu:
+sudo apt install ./iastast_*_all.deb
+
+# Fedora / openSUSE / RHEL:
+sudo dnf install ./iastast-*-1.noarch.rpm
+```
+
+**Option B – manuelles Installationsskript:**
 ```bash
 sudo bash linux/install.sh
 ```
@@ -85,21 +95,33 @@ Oder: GNOME Einstellungen → Tastatur → Eingabequellen → **+** → „IAST"
 
 ### Windows
 
-**Option A – AutoHotkey (sofort, ohne Compilation):**  
+**Option A – nativer Treiber-Installer (aus [Releases](https://github.com/birchville-org/IASTast/releases)):**  
+`IAST_Windows_Setup.exe` ausführen (installiert die kompilierten Treiber für `IAST CH` und/oder `IAST DE`).  
+> **Hinweis:** Der Installer ist unsigniert — bei Windows SmartScreen „Weitere Informationen → Trotzdem ausführen“ wählen. Danach in den Windows-Einstellungen unter *Zeit & Sprache → Sprache & Region → Sprachoptionen → Tastatur hinzufügen* „Swiss German IAST“ bzw. „German IAST“ auswählen.
+
+**Option B – AutoHotkey (ohne Admin-Rechte, ohne Compilation):**  
 [AutoHotkey v2](https://www.autohotkey.com) installieren, dann `win/IAST_AHK.ahk` starten.
 
-**Option B – nativer Treiber (ungetestet):**  
+**Option C – manuelle MSKLC-Compilation:**  
 `win/IAST_DE.klc` oder `win/IAST_CH.klc` mit [Microsoft Keyboard Layout Creator](https://www.microsoft.com/en-us/download/details.aspx?id=102134) kompilieren und Setup ausführen.
 
 ## Projektstruktur
 
 ```
+.github/
+  workflows/
+    release.yml           CI/CD-Build für Linux (.deb/.rpm) & Windows (.exe)
+
 mac/
   IAST_CH.keylayout       Swiss German IAST
   IAST_DE.keylayout       German IAST
 
 linux/
-  install.sh              Installer (benötigt sudo)
+  install.sh              Installer-Skript (benötigt sudo)
+  packaging/
+    nfpm.yaml             Paketdefinition (.deb / .rpm)
+    postinstall.sh        XKB-Registrierung (evdev.xml / evdev.lst)
+    preremove.sh          Saubere Deinstallation
   symbols/
     iast_ch               XKB-Symboldatei, Basis: ch(de)
     iast_de               XKB-Symboldatei, Basis: de(basic)
@@ -111,4 +133,6 @@ win/
   IAST_DE.klc             MSKLC-Quelldatei German
   IAST_AHK.ahk            AutoHotkey v2 Skript
   README.txt              Installationsanleitung Windows
+  installer/
+    IAST_Setup.iss        Inno-Setup-Skript für IAST_Windows_Setup.exe
 ```

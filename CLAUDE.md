@@ -13,6 +13,10 @@ IAST-konforme Tastaturlayouts (International Alphabet of Sanskrit Transliteratio
 ## Projektstruktur
 
 ```
+.github/
+  workflows/
+    release.yml           ← CI/CD-Build & Release (Linux .deb/.rpm, Windows .exe)
+
 mac/
   IAST_CH.dmg             ← Auslieferung (IAST_CH.keylayout + Anleitung.txt + README.md)
   IAST_DE.dmg             ← Auslieferung (IAST_DE.keylayout + Anleitung.txt + README.md)
@@ -21,7 +25,11 @@ mac/
 
 linux/
   IAST_Linux.zip          ← Auslieferung (install.sh + symbols/ + README.md)
-  install.sh              ← Installer (benötigt sudo)
+  install.sh              ← Installer-Skript (benötigt sudo)
+  packaging/
+    nfpm.yaml             ← nfpm-Paketdefinition (.deb / .rpm)
+    postinstall.sh        ← Paket-Postinstall (evdev.xml / evdev.lst)
+    preremove.sh          ← Paket-Preremove (saubere Deinstallation)
   symbols/
     iast_ch               ← XKB-Symboldatei, Basis: ch(de)
     iast_de               ← XKB-Symboldatei, Basis: de(basic)
@@ -34,6 +42,8 @@ win/
   IAST_DE.klc             ← MSKLC-Quelldatei, German IAST
   IAST_AHK.ahk            ← AutoHotkey v2 Skript (sofort nutzbar, ohne Compilation)
   README.txt
+  installer/
+    IAST_Setup.iss        ← Inno-Setup-Skript für IAST_Windows_Setup.exe (via kbdutool.exe)
 ```
 
 ## macOS – Build & Verteilung

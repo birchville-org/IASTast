@@ -1,0 +1,52 @@
+name: "iastast"
+arch: "all"
+platform: "linux"
+version: "${VERSION}"
+release: "1"
+maintainer: "Birchville <noreply@birchville.org>"
+homepage: "https://github.com/birchville-org/IASTast"
+license: "MIT"
+description: "IAST and Hindi keyboard layouts (Swiss German and German) for X11 and Wayland"
+
+contents:
+  - src: linux/symbols/iast_ch
+    dst: /usr/share/X11/xkb/symbols/iast_ch
+    file_info:
+      mode: 0644
+  - src: linux/symbols/iast_de
+    dst: /usr/share/X11/xkb/symbols/iast_de
+    file_info:
+      mode: 0644
+  - src: linux/symbols/iast_ch_mac
+    dst: /usr/share/X11/xkb/symbols/iast_ch_mac
+    file_info:
+      mode: 0644
+  - src: linux/symbols/iast_de_mac
+    dst: /usr/share/X11/xkb/symbols/iast_de_mac
+    file_info:
+      mode: 0644
+  - src: README.md
+    dst: /usr/share/doc/iastast/README.md
+    file_info:
+      mode: 0644
+  - src: LICENSE
+    dst: /usr/share/doc/iastast/LICENSE
+    file_info:
+      mode: 0644
+
+scripts:
+  postinstall: linux/packaging/postinstall.sh
+  preremove: linux/packaging/preremove.sh
+
+deb:
+  triggers:
+    interest_noawait:
+      - /usr/share/X11/xkb/rules
+
+overrides:
+  deb:
+    depends:
+      - xkb-data
+  rpm:
+    depends:
+      - xkeyboard-config
