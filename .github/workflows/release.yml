@@ -189,7 +189,8 @@ jobs:
           }
           & $iscc "/DMyAppVersion=$env:APP_VERSION" "win\installer\IAST_Setup.iss"
           if ($LASTEXITCODE -ne 0) { throw "ISCC failed" }
-          Get-Item "win\installer\IAST_Windows_Setup.exe"
+          Move-Item -Force "win\installer\IAST_Windows_Setup.exe" "IAST_Windows_Setup.exe"
+          Get-Item "IAST_Windows_Setup.exe"
 
       - name: Package IAST_Windows.zip
         shell: pwsh
@@ -201,7 +202,7 @@ jobs:
         with:
           name: windows-artifacts
           path: |
-            win/installer/IAST_Windows_Setup.exe
+            IAST_Windows_Setup.exe
             IAST_Windows.zip
 
   publish-release:
